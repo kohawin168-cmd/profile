@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu Layanan Jasa</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .service-card { cursor:pointer; }
+    .icon-wrap { width:90px; height:90px; margin:auto; display:flex; align-items:center; justify-content:center; }
+    .icon-wrap svg { width:72px; height:72px; display:block; }
+    /* make cards same height */
+    .card .card-body { padding:1.25rem; }
+    @media (max-width:420px){ .icon-wrap{width:70px;height:70px} .icon-wrap svg{width:56px;height:56px} }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="container my-4">
+  <h4 class="text-start text-success mb-3">Oke Bos!</h4>
+
+  <!-- GRID MENU -->
+  <div id="menuGrid" class="row g-3">
+    <!-- Antar Jemput -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('antar')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Orang naik motor -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orang naik motor">
+              <g fill="none" stroke="#0f5132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="17" cy="44" r="6" fill="#0f513288"/>
+                <circle cx="47" cy="44" r="6" fill="#0f513288"/>
+                <path d="M18 38c4-4 10-4 13-2l6 2" fill="none"/>
+                <path d="M28 22c0-3 3-6 6-6s6 3 6 6" />
+                <path d="M22 30c6-2 10-2 14 2" />
+                <path d="M36 38l7-2 4 4" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Jasa Antar Jemput</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kirim Paket -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('paket')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Orang memegang dus -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orang memegang paket">
+              <g stroke="#0f5132" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="20" y="18" width="24" height="18" fill="#0f5132aa"/>
+                <path d="M20 18 L32 10 L44 18" />
+                <path d="M14 46c2-6 6-10 14-10s12 4 18 10" />
+                <path d="M22 46v-6" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Kirim Paket</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bersih Rumah -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('rumah')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Orang pegang sapu -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orang pegang sapu">
+              <g stroke="#0f5132" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 14c2 0 4 3 4 6s-2 6-4 6" />
+                <path d="M24 28 L42 48" />
+                <path d="M44 50 L48 54 L44 58 L40 54 Z" fill="#0f5132aa"/>
+                <path d="M30 38 L36 40" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Bersih-Bersih Rumah</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bersih Kebun -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('kebun')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Orang memegang cangkul -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orang memegang cangkul">
+              <g stroke="#0f5132" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 44c6-4 14-4 20 0" />
+                <path d="M36 26 L44 18" />
+                <path d="M44 18 L50 12" />
+                <rect x="46" y="10" width="6" height="6" fill="#0f5132aa" transform="rotate(20 49 13)"/>
+                <path d="M34 30 L38 34 L34 38" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Bersih-Bersih Kebun</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tempel Ban -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('ban')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Ban sepeda motor -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ban sepeda motor">
+              <g stroke="#0f5132" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="16" fill="#0f5132aa"/>
+                <circle cx="32" cy="32" r="6" fill="#fff"/>
+                <path d="M32 16 L32 10 M32 54 L32 48 M16 32 L10 32 M54 32 L48 32" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Tempel Ban</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Elektronik -->
+    <div class="col-6">
+      <div class="card shadow-sm text-center service-card" onclick="tampilkanForm('elektronik')">
+        <div class="card-body">
+          <div class="icon-wrap">
+            <!-- ICON: Komputer -->
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Komputer">
+              <g stroke="#0f5132" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="10" width="44" height="28" rx="2" fill="#0f5132aa"/>
+                <rect x="22" y="40" width="20" height="4" />
+                <path d="M18 14 L46 14" />
+              </g>
+            </svg>
+          </div>
+          <h6 class="mt-2 mb-1">Service Elektronik</h6>
+          <button class="btn btn-success w-75 mt-1">Pesan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <form id="formPesanan" class="card shadow-sm mt-4 p-3" style="display:none;" onsubmit="kirimPesanan(event)">
+    <h4 class="text-center mb-3" id="judulForm">Form Pemesanan</h4>
+
+    <div class="mb-3">
+      <label class="form-label" for="nama">Nama Pemesan</label>
+      <input id="nama" class="form-control" type="text" placeholder="Masukkan nama kamu" required>
+    </div>
+
+    <div id="extraField"></div>
+
+    <div class="mb-3">
+      <label class="form-label" for="alamat">Alamat Lengkap</label>
+      <textarea id="alamat" class="form-control" rows="2" placeholder="Isi alamat lengkap (jalan, rt/rw, ds/kel)" required></textarea>
+    </div>
+
+    <!-- Ambil Lokasi -->
+    <div class="mb-3">
+      <label class="form-label">Titik Lokasi Google Maps</label>
+      <input id="lokasiLink" class="form-control mb-2" type="text" placeholder="Klik 'Ambil Lokasi' untuk mendapatkan titik" readonly required>
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-outline-primary" onclick="mintaIzinLokasi()">📍 Ambil Lokasi (GPS)</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="manualPaste()">✏️ Tempel Manual (jika punya link)</button>
+      </div>
+      <input id="lat" type="hidden">
+      <input id="lon" type="hidden">
+    </div>
+
+    <div class="mb-3">
+      <iframe id="mapView" class="w-100 rounded" style="height:260px; display:none;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="kontak">Kontak / No. HP</label>
+      <input id="kontak" class="form-control" type="tel" placeholder="Contoh: 0812xxxx" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="metodeBayar">Metode Bayar</label>
+      <select id="metodeBayar" class="form-select" onchange="tampilkanQris()" required>
+        <option value="">-- Pilih --</option>
+        <option value="Cash">Cash</option>
+        <option value="QRIS">QRIS</option>
+        <option value="DANA">DANA (0851-5637-5253 A/N Vina Pandu Winata)</option>
+      </select>
+    </div>
+
+    <div id="qrisSection" class="text-center mb-3" style="display:none;">
+      <a href="https://ibb.co/Rk68XbyF" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/Rk68XbyF/QRIS.png" class="img-fluid rounded" alt="QRIS">
+      </a>
+      <p class="small mt-1">Klik gambar untuk memperbesar</p>
+    </div>
+
+    <div class="d-grid gap-2">
+      <button class="btn btn-success btn-lg" type="submit">📦 Kirim Pesanan</button>
+      <button class="btn btn-danger btn-lg" type="button" onclick="batalPesan()">❌ Batal</button>
+    </div>
+    <p class="small text-muted mt-2">Semua layanan wajib melampirkan titik lokasi agar petugas mudah menemukan alamat.</p>
+  </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ====== UBAH NOMOR ADMIN DI SINI ====== */
+const ADMIN_WHATSAPP = "6281262433533"; // tanpa "+" atau spasi
+
+let layananAktif = "";
+
+function tampilkanForm(layanan) {
+  layananAktif = layanan;
+  document.getElementById('menuGrid').style.display = 'none';
+  document.getElementById('formPesanan').style.display = 'block';
+  document.getElementById('extraField').innerHTML = '';
+
+  const judul = document.getElementById('judulForm');
+  switch(layanan) {
+    case 'antar':
+      judul.innerText = 'Form Jasa Antar - Jemput';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Jenis Antar/Jemput</label>
+          <select id="jenisAntar" class="form-select" required>
+            <option value="">-- Pilih --</option>
+            <option value="Orang">Orang</option>
+            <option value="Barang">Barang</option>
+            <option value="Dokumen">Dokumen</option>
+            <option value="Makanan">Antar Makanan</option>
+          </select>
+        </div>`;
+      break;
+
+    case 'paket':
+      judul.innerText = 'Form Kirim Paket';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Isi Paket</label>
+          <input id="isiPaket" class="form-control" type="text" placeholder="Contoh: Dokumen / Baju / Elektronik" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Alamat Tujuan Paket</label>
+          <textarea id="tujuanPaket" class="form-control" rows="2" placeholder="Alamat penerima" required></textarea>
+        </div>`;
+      break;
+
+    case 'rumah':
+      judul.innerText = 'Form Bersih-Bersih Rumah';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Estimasi Durasi / Kebutuhan</label>
+          <input id="detailRumah" class="form-control" type="text" placeholder="Contoh: 2 jam, cuci lantai, angkat sampah">
+        </div>`;
+      break;
+
+    case 'kebun':
+      judul.innerText = 'Form Bersih-Bersih Kebun';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Detail Kebun</label>
+          <input id="detailKebun" class="form-control" type="text" placeholder="Contoh: rumput pendek, tebas rumput, pembersihan daun">
+        </div>`;
+      break;
+
+    case 'ban':
+      judul.innerText = 'Form Tempel Ban';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Jenis Kendaraan</label>
+          <input id="jenisKendaraan" class="form-control" type="text" placeholder="Contoh: Motor (merek/model)">
+        </div>`;
+      break;
+
+    case 'elektronik':
+      judul.innerText = 'Form Service Elektronik';
+      document.getElementById('extraField').innerHTML = `
+        <div class="mb-3">
+          <label class="form-label">Jenis Elektronik / Kerusakan</label>
+          <input id="jenisElektronik" class="form-control" type="text" placeholder="Contoh: TV - layar berkedip" required>
+        </div>`;
+      break;
+  }
+
+  // reset lokasi/map preview
+  document.getElementById('lokasiLink').value = '';
+  document.getElementById('lat').value = '';
+  document.getElementById('lon').value = '';
+  document.getElementById('mapView').style.display = 'none';
+}
+
+/* Batal dan kembali ke menu */
+function batalPesan() {
+  document.getElementById('formPesanan').reset();
+  document.getElementById('formPesanan').style.display = 'none';
+  document.getElementById('menuGrid').style.display = 'block';
+  document.getElementById('qrisSection').style.display = 'none';
+  document.getElementById('mapView').style.display = 'none';
+}
+
+/* Tombol: user ingin paste manual link */
+function manualPaste() {
+  const link = prompt("Tempel link Google Maps (contoh: https://maps.app.goo.gl/xxxx) atau https://www.google.com/maps?q=lat,lon");
+  if (link) {
+    document.getElementById('lokasiLink').value = link.trim();
+    // coba parse lat/lon bila ada format ?q=lat,lon
+    const m = link.match(/@?(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+    if (m) {
+      document.getElementById('lat').value = m[1];
+      document.getElementById('lon').value = m[2];
+      showMap(m[1], m[2]);
+    } else {
+      // jika tidak ketemu koordinat, kita hanya simpan link (petugas bisa buka)
+      document.getElementById('mapView').style.display = 'none';
+    }
+  }
+}
+
+/* GPS request */
+async function mintaIzinLokasi() {
+  try {
+    if (!navigator.geolocation) { alert("Perangkat/Browser tidak mendukung GPS."); return; }
+    // beberapa browser mengizinkan permission API
+    try {
+      const p = await navigator.permissions.query({ name: 'geolocation' });
+      if (p.state === 'denied') {
+        alert("Izin lokasi ditolak. Aktifkan GPS dan izinkan lokasi di pengaturan browser.");
+        return;
+      }
+    } catch (err) { /* ignore permission query error, lanjut ke getCurrentPosition */ }
+
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lon = pos.coords.longitude.toFixed(6);
+      const link = `https://www.google.com/maps?q=${lat},${lon}`;
+      document.getElementById('lokasiLink').value = link;
+      document.getElementById('lat').value = lat;
+      document.getElementById('lon').value = lon;
+      showMap(lat, lon);
+    }, err => {
+      alert("Gagal mendapat lokasi. Pastikan GPS aktif dan izinkan lokasi.");
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+
+  } catch (err) {
+    alert("Terjadi error saat meminta lokasi: " + err.message);
+  }
+}
+
+/* tampilkan embed google maps */
+function showMap(lat, lon) {
+  const frame = document.getElementById('mapView');
+  frame.src = `https://www.google.com/maps?q=${lat},${lon}&z=16&output=embed`;
+  frame.style.display = 'block';
+}
+
+/* QRIS toggle */
+function tampilkanQris() {
+  const metode = document.getElementById('metodeBayar').value;
+  document.getElementById('qrisSection').style.display = (metode === 'QRIS') ? 'block' : 'none';
+}
+
+/* Submit -> kirim ke WhatsApp */
+function kirimPesanan(e) {
+  e.preventDefault();
+
+  const nama = document.getElementById('nama').value.trim();
+  const kontak = document.getElementById('kontak').value.trim();
+  const alamat = document.getElementById('alamat').value.trim();
+  const lokasiLink = document.getElementById('lokasiLink').value.trim();
+  const lat = document.getElementById('lat').value;
+  const lon = document.getElementById('lon').value;
+  const metode = document.getElementById('metodeBayar').value;
+
+  if (!lokasiLink) { alert("Mohon ambil atau tempel titik lokasi (Google Maps) terlebih dahulu."); return; }
+
+  // detail layanan
+  let detail = "";
+  if (layananAktif === 'antar') {
+    const j = document.getElementById('jenisAntar') ? document.getElementById('jenisAntar').value : '';
+    detail = `Jenis: ${j}`;
+  } else if (layananAktif === 'paket') {
+    const isi = document.getElementById('isiPaket') ? document.getElementById('isiPaket').value.trim() : '';
+    const tujuan = document.getElementById('tujuanPaket') ? document.getElementById('tujuanPaket').value.trim() : '';
+    detail = `Isi Paket: ${isi}\nTujuan Paket: ${tujuan}`;
+  } else if (layananAktif === 'rumah') {
+    const dr = document.getElementById('detailRumah') ? document.getElementById('detailRumah').value.trim() : '';
+    detail = `Detail: ${dr}`;
+  } else if (layananAktif === 'kebun') {
+    const dk = document.getElementById('detailKebun') ? document.getElementById('detailKebun').value.trim() : '';
+    detail = `Detail: ${dk}`;
+  } else if (layananAktif === 'ban') {
+    const jk = document.getElementById('jenisKendaraan') ? document.getElementById('jenisKendaraan').value.trim() : '';
+    detail = `Kendaraan: ${jk}`;
+  } else if (layananAktif === 'elektronik') {
+    const je = document.getElementById('jenisElektronik') ? document.getElementById('jenisElektronik').value.trim() : '';
+    detail = `Barang: ${je}`;
+  }
+
+  let lokasiText = lokasiLink;
+  if (lat && lon) lokasiText += ` (lat: ${lat}, lon: ${lon})`;
+
+  // build pesan WA
+  const pesan = [
+    `📋 *Pesanan Jasa ${layananAktif.toUpperCase()}*`,
+    `👤 Nama: ${nama}`,
+    `📱 Kontak: ${kontak}`,
+    `🏠 Alamat: ${alamat}`,
+    `📍 Lokasi GPS: ${lokasiText}`,
+    detail ? detail : '',
+    `💳 Metode Bayar: ${metode}`,
+    '',
+    'Mohon konfirmasi pesanan saya. Terima kasih 🙏'
+  ].filter(Boolean).join('\n');
+
+  const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
+  window.open(waUrl, '_blank');
+}
+</script>
+</body>
+</html>
